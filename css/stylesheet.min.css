@@ -224,6 +224,8 @@ svg:hover {
 .pageFader {
     background-color: var(--white);
     position: fixed;
+    top: 0;
+    left: 0;
     height: 100vh;
     width: 100vw;
     pointer-events: none;
@@ -508,10 +510,10 @@ svg:hover {
         padding-bottom: calc((var(--mWbV)) * 2.45); /* guessed value, could be .1 smaller or so, fix worth it? perhaps not */
     }
     .black_sand {
-        grid-template-rows: repeat(100, calc(var(--mWbV)));
+        grid-template-rows: repeat(51, calc(var(--mWbV)));
     }
     .latent {
-        grid-template-rows: repeat(100, calc(var(--mWbV)));
+        grid-template-rows: repeat(51, calc(var(--mWbV)));
     }
 }
 /* ALL BUT PHONE */
@@ -520,10 +522,10 @@ svg:hover {
         margin-top: calc((var(--mWbV)) * 14);
     }
     .black_sand {
-        grid-template-rows: repeat(70, calc(var(--mWbV)));
+        grid-template-rows: repeat(90, calc(var(--mWbV)));
     }
     .latent {
-        grid-template-rows: repeat(70, calc(var(--mWbV)));
+        grid-template-rows: repeat(90, calc(var(--mWbV)));
     }
 }
 /* TABLET */
@@ -581,6 +583,11 @@ svg:hover {
         -ms-hyphens: auto;
         hyphens: auto;
     }
+    .fontXL {
+    font-size: calc((var(--mWbV)) * 1.35); /* base value x3 */
+    line-height: calc((var(--mWbV)) * 1.5);
+    margin-bottom: calc((var(--mWbV)) * 1);
+}
 }
 /* TABLET */
 @media only screen and (min-width:768px) and (max-width:1159.9px) {
@@ -588,6 +595,11 @@ svg:hover {
         font-size: calc((var(--mWbV)) * 1.35); /* base value x3 */
         line-height: calc((var(--mWbV)) * 1.5);
         margin-bottom: calc((var(--mWbV)) * 1);
+    }
+    .fontXL {
+        font-size: calc((var(--mWbV)) * 2.7);
+        line-height: calc((var(--mWbV)) * 3);
+        margin-bottom: calc((var(--mWbV)) * 2);
     }
 }
 /* DESKTOP */
