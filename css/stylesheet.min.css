@@ -90,11 +90,11 @@ div, a, svg, p, img {
     margin: 0;
     border: 0;
     border-spacing: 0;
-    -webkit-transition: opacity .3s ease-out;
-    -moz-transition: opacity .3s ease-out;
-    -ms-transition: opacity .3s ease-out;
-    -o-transition: opacity .3s ease-out;
-    transition: opacity .3s ease-out;
+    -webkit-transition: opacity 0.3s ease;
+    -moz-transition: opacity 0.3s ease;
+    -ms-transition: opacity 0.3s ease;
+    -o-transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease;
     font-size: 100%;
     text-align: left;
     text-transform: none;
@@ -515,6 +515,9 @@ svg:hover {
     .latent {
         grid-template-rows: repeat(51, calc(var(--mWbV)));
     }
+    .sandscapes {
+        grid-template-rows: repeat(51, calc(var(--mWbV)));
+    }
 }
 /* ALL BUT PHONE */
 @media only screen and (min-width:768px) {
@@ -525,6 +528,9 @@ svg:hover {
         grid-template-rows: repeat(90, calc(var(--mWbV)));
     }
     .latent {
+        grid-template-rows: repeat(90, calc(var(--mWbV)));
+    }
+    .sandscapes {
         grid-template-rows: repeat(90, calc(var(--mWbV)));
     }
 }
