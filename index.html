@@ -98,6 +98,8 @@
 
 
         <div class="container">
+            <div class="gridContainer sand_works">
+            </div>
             <div class="gridContainer black_sand">
             </div>
             <div class="gridContainer latent">
@@ -110,8 +112,10 @@
         <script src="js/pageFader.min.js"></script>
         <script src="js/lightbox.min.js"></script>
         <script src="js/contact.min.js"></script>
+        <!--
         <script src="js/canvas_main.js"></script>
         <script src="js/canvas_controls.js"></script>
+        -->
         <script>
 (function() {
     let sqOverlayStyle = null;
@@ -187,8 +191,34 @@
             items.forEach(item => container.appendChild(item));
         });
         </script>
+                        -->
+        <!-- new randomizer, excluding sand_works, placing it at top, always, three others are shuffeled -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const container = document.querySelector('.container');
+                const allItems = Array.from(container.querySelectorAll('.gridContainer'));
+
+                // Separate the fixed item from the items to be shuffled
+                const fixedItem = allItems.find(item => item.classList.contains('sand_works'));
+                const itemsToShuffle = allItems.filter(item => !item.classList.contains('sand_works'));
+
+                // Shuffle remaining items using Fisher–Yates algorithm
+                for (let i = itemsToShuffle.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [itemsToShuffle[i], itemsToShuffle[j]] = [itemsToShuffle[j], itemsToShuffle[i]];
+                }
+
+                // Clear container, append fixed item first, then append shuffled items
+                container.innerHTML = '';
+                if (fixedItem) {
+                    container.appendChild(fixedItem);
+                }
+                itemsToShuffle.forEach(item => container.appendChild(item));
+            });
+        </script>
+
+
         <script src="js/editor.js"></script>
-                -->
 
     </body>
 </html>

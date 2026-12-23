@@ -518,6 +518,9 @@ svg:hover {
     .sandscapes {
         grid-template-rows: repeat(51, calc(var(--mWbV)));
     }
+    .sand_works {
+        grid-template-rows: repeat(51, calc(var(--mWbV)));
+    }
 }
 /* ALL BUT PHONE */
 @media only screen and (min-width:768px) {
@@ -525,13 +528,16 @@ svg:hover {
         margin-top: calc((var(--mWbV)) * 14);
     }
     .black_sand {
-        grid-template-rows: repeat(90, calc(var(--mWbV)));
+        grid-template-rows: repeat(97, calc(var(--mWbV)));
     }
     .latent {
-        grid-template-rows: repeat(90, calc(var(--mWbV)));
+        grid-template-rows: repeat(97, calc(var(--mWbV)));
     }
     .sandscapes {
         grid-template-rows: repeat(90, calc(var(--mWbV)));
+    }
+    .sand_works {
+        grid-template-rows: repeat(45, calc(var(--mWbV)));
     }
 }
 /* TABLET */
@@ -848,11 +854,11 @@ label[for="brush-size"] {
 
 
 
-.fontL {
+.fontL, .fontL p {
     font-style: italic;
     font-weight: 700;
 }
-.fontXL {
+.fontXL, .fontXL p {
     font-weight: 700;
     color: transparent !important;
     -webkit-text-stroke: calc(var(--mWbV) * .05) var(--black);
