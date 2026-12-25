@@ -510,16 +510,20 @@ svg:hover {
         padding-bottom: calc((var(--mWbV)) * 2.45); /* guessed value, could be .1 smaller or so, fix worth it? perhaps not */
     }
     .sand_works {
-        grid-template-rows: repeat(51, calc(var(--mWbV)));
+        display: none;
+        grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .black_sand {
-        grid-template-rows: repeat(51, calc(var(--mWbV)));
+        display: none;
+        grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .latent {
-        grid-template-rows: repeat(51, calc(var(--mWbV)));
+        display: none;
+        grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .sandscapes {
-        grid-template-rows: repeat(51, calc(var(--mWbV)));
+        display: none;
+        grid-template-rows: repeat(1, calc(var(--mWbV)));
     }    
 }
 /* ALL BUT PHONE */
@@ -528,16 +532,16 @@ svg:hover {
         margin-top: calc((var(--mWbV)) * 14);
     }
     .sand_works {
-        grid-template-rows: repeat(36, calc(var(--mWbV)));
+        grid-template-rows: repeat(31, calc(var(--mWbV)));
     }
     .black_sand {
-        grid-template-rows: repeat(101, calc(var(--mWbV)));
+        grid-template-rows: repeat(98, calc(var(--mWbV)));
     }
     .latent {
-        grid-template-rows: repeat(97, calc(var(--mWbV)));
+        grid-template-rows: repeat(88, calc(var(--mWbV)));
     }
     .sandscapes {
-        grid-template-rows: repeat(90, calc(var(--mWbV)));
+        grid-template-rows: repeat(88, calc(var(--mWbV)));
     }    
 }
 /* TABLET */
