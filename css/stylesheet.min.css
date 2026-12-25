@@ -509,6 +509,9 @@ svg:hover {
     .gridContainer:nth-of-type(5) {
         padding-bottom: calc((var(--mWbV)) * 2.45); /* guessed value, could be .1 smaller or so, fix worth it? perhaps not */
     }
+    .sand_works {
+        grid-template-rows: repeat(51, calc(var(--mWbV)));
+    }
     .black_sand {
         grid-template-rows: repeat(51, calc(var(--mWbV)));
     }
@@ -517,28 +520,25 @@ svg:hover {
     }
     .sandscapes {
         grid-template-rows: repeat(51, calc(var(--mWbV)));
-    }
-    .sand_works {
-        grid-template-rows: repeat(51, calc(var(--mWbV)));
-    }
+    }    
 }
 /* ALL BUT PHONE */
 @media only screen and (min-width:768px) {
     .gridContainer:not(:nth-of-type(1)) {
         margin-top: calc((var(--mWbV)) * 14);
     }
+    .sand_works {
+        grid-template-rows: repeat(36, calc(var(--mWbV)));
+    }
     .black_sand {
-        grid-template-rows: repeat(97, calc(var(--mWbV)));
+        grid-template-rows: repeat(101, calc(var(--mWbV)));
     }
     .latent {
         grid-template-rows: repeat(97, calc(var(--mWbV)));
     }
     .sandscapes {
         grid-template-rows: repeat(90, calc(var(--mWbV)));
-    }
-    .sand_works {
-        grid-template-rows: repeat(45, calc(var(--mWbV)));
-    }
+    }    
 }
 /* TABLET */
 @media only screen and (min-width:768px) and (max-width:1159.9px) {
