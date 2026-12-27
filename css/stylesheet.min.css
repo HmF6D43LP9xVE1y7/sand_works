@@ -509,20 +509,16 @@ svg:hover {
     .gridContainer:nth-of-type(5) {
         padding-bottom: calc((var(--mWbV)) * 2.45); /* guessed value, could be .1 smaller or so, fix worth it? perhaps not */
     }
-    .sand_works {
-        display: none;
+    .crossing_lines {
         grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .black_sand {
-        display: none;
         grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .latent {
-        display: none;
         grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .sandscapes {
-        display: none;
         grid-template-rows: repeat(1, calc(var(--mWbV)));
     }    
 }
@@ -531,7 +527,7 @@ svg:hover {
     .gridContainer:not(:nth-of-type(1)) {
         margin-top: calc((var(--mWbV)) * 14);
     }
-    .sand_works {
+    .crossing_lines {
         grid-template-rows: repeat(31, calc(var(--mWbV)));
     }
     .black_sand {
@@ -679,6 +675,10 @@ svg:hover {
 /* STICKY CONTAINER SETTINGS */
 
 /* sticks text baseline to bottom end of container */
+.stickyContainer.fontXL { /* no space bweteen classes for correct implmentation */
+    margin-bottom: calc((var(--mWbV)) * -0.56);
+    margin-top: calc((var(--mWbV)) * -0.56);
+}
 .stickyContainer.fontL { /* no space bweteen classes for correct implmentation */
     margin-bottom: calc((var(--mWbV)) * -0.28);
     margin-top: calc((var(--mWbV)) * -0.28);
@@ -700,6 +700,9 @@ svg:hover {
 
 /* PHONE */
 @media only screen and (max-width:767.9px) {
+    .stickyContainer.fontXL {
+        top: calc((var(--mWbV)) * 2.2);
+    }
     .stickyContainer.fontL {
         top: calc((var(--mWbV)) * 2.2);
     }
@@ -712,6 +715,9 @@ svg:hover {
 }
 /* TABLET */
 @media only screen and (min-width:768px) and (max-width:1159.9px) {
+    .stickyContainer.fontXL {
+        top: calc((var(--mWbV)) * .44);
+    }
     .stickyContainer.fontL {
         top: calc((var(--mWbV)) * .72);
     }
@@ -724,6 +730,9 @@ svg:hover {
 }
 /* DESKTOP */
 @media only screen and (min-width:1160px) {
+    .stickyContainer.fontXL {
+        top: calc((var(--mWbV)) * .42);
+    }
     .stickyContainer.fontL {
         top: calc((var(--mWbV)) * .71);
     }
@@ -736,6 +745,9 @@ svg:hover {
 }
 /* ULTRAWIDE */
 @media only screen and (min-width:1440px) and (min-aspect-ratio:21/9) {
+    .stickyContainer.fontXL {
+        top: calc((var(--mWbV)) * .48);
+    }
     .stickyContainer.fontL {
         top: calc((var(--mWbV)) * .74);
     }
@@ -864,11 +876,65 @@ label[for="brush-size"] {
 }
 .fontXL, .fontXL p {
     font-weight: 700;
+    /*
     color: transparent !important;
     -webkit-text-stroke: calc(var(--mWbV) * .05) var(--black);
+    */
 }
 
 .imgContainer,
 .lightboxSrc {
   filter: grayscale(100%);
+}
+
+
+.fontL::before {
+  content: "“";
+  position: absolute;
+  right: 100%; /* Pushes the quote completely outside the left edge */
+  top: 0;
+  padding-right: calc((var(--mWbV)) * .1); /* Optional: slight gap between quote and first letter */
+}
+.fontL::after {
+  content: "”";
+  padding-left: calc((var(--mWbV)) * 0); /* Optional: slight gap between last letter and quote */
+}
+
+
+
+
+
+
+
+
+
+
+
+body {
+  background-color: var(--black);
+}
+
+.crossing_lines {
+  background-color: var(--black);
+}
+
+.crossing_lines, .crossing_lines div, .crossing_lines p, .crossing_lines a {
+  color: var(--white);
+}
+
+.gridContainer:not(.crossing_lines) {
+  visibility: hidden;
+}
+
+.navTR, .navBL, .navBR {
+  mix-blend-mode: difference;
+  z-index: 1000;
+}
+
+.navTR, .navTR a, .navBL, .navBL a, .navBR, .navBR a {
+  color: var(--white) !important;
+}
+
+.navBR svg {
+  stroke: var(--white) !important;
 }

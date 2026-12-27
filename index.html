@@ -98,7 +98,7 @@
 
 
         <div class="container">
-            <div class="gridContainer sand_works">
+            <div class="gridContainer crossing_lines">
             </div>
             <div class="gridContainer black_sand">
             </div>
@@ -112,10 +112,15 @@
         <script src="js/pageFader.min.js"></script>
         <script src="js/lightbox.min.js"></script>
         <script src="js/contact.min.js"></script>
-
+        <script src="js/sand.js"></script>
+<!--
         <script src="js/canvas_main.js"></script>
         <script src="js/canvas_controls.js"></script>
-                <!--
+        -->
+
+
+
+        <!--
         <script>
 (function() {
     let sqOverlayStyle = null;
@@ -173,7 +178,10 @@
     checkbox.addEventListener('change', toggleSQOverlay);
 })();
 </script>
-        -->
+
+
+
+-->
 
 <!--
         <script>
@@ -193,15 +201,19 @@
         });
         </script>
                         -->
-        <!-- new randomizer, excluding sand_works, placing it at top, always, three others are shuffeled -->
+
+
+
+
+        <!-- new randomizer, excluding crossing_lines, placing it at top, always, three others are shuffeled -->
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 const container = document.querySelector('.container');
                 const allItems = Array.from(container.querySelectorAll('.gridContainer'));
 
                 // Separate the fixed item from the items to be shuffled
-                const fixedItem = allItems.find(item => item.classList.contains('sand_works'));
-                const itemsToShuffle = allItems.filter(item => !item.classList.contains('sand_works'));
+                const fixedItem = allItems.find(item => item.classList.contains('crossing_lines'));
+                const itemsToShuffle = allItems.filter(item => !item.classList.contains('crossing_lines'));
 
                 // Shuffle remaining items using Fisher–Yates algorithm
                 for (let i = itemsToShuffle.length - 1; i > 0; i--) {
@@ -217,9 +229,6 @@
                 itemsToShuffle.forEach(item => container.appendChild(item));
             });
         </script>
-
-<!--
         <script src="js/editor.js"></script>
--->
     </body>
 </html>
