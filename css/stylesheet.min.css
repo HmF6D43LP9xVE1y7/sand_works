@@ -578,17 +578,17 @@ svg:hover {
 .fontS {
     font-size: calc((var(--mWbV)) * .45); /* base value = x1 */
     line-height: calc((var(--mWbV)) * .5);
-    margin-bottom: calc((var(--mWbV)) * 1);
+    /* margin-bottom: calc((var(--mWbV)) * 1);                  not needed? */
 }
 .fontM {
     font-size: calc((var(--mWbV)) * .675); /* base value x1.5 */
     line-height: calc((var(--mWbV)) * .75);
-    margin-bottom: calc((var(--mWbV)) * 1);
+    /* margin-bottom: calc((var(--mWbV)) * 1);                  not needed? */
 }
 .fontL {
     font-size: calc((var(--mWbV)) * 1.35); /* base value x3 */
     line-height: calc((var(--mWbV)) * 1.5);
-    margin-bottom: calc((var(--mWbV)) * 1);
+    /* margin-bottom: calc((var(--mWbV)) * 1);                  not needed? */
 }
 
 /* PHONE */
@@ -602,7 +602,7 @@ svg:hover {
     .fontXL {
     font-size: calc((var(--mWbV)) * 1.35); /* base value x3 */
     line-height: calc((var(--mWbV)) * 1.5);
-    margin-bottom: calc((var(--mWbV)) * 1);
+    /* margin-bottom: calc((var(--mWbV)) * 1);                  not needed? */
 }
 }
 /* TABLET */
@@ -615,7 +615,7 @@ svg:hover {
     .fontXL {
         font-size: calc((var(--mWbV)) * 2.7);
         line-height: calc((var(--mWbV)) * 3);
-        margin-bottom: calc((var(--mWbV)) * 2);
+        /* margin-bottom: calc((var(--mWbV)) * 2);                  not needed? */
     }
 }
 /* DESKTOP */
@@ -623,12 +623,12 @@ svg:hover {
     .fontXL {
         font-size: calc((var(--mWbV)) * 2.7); /* base value x3 */
         line-height: calc((var(--mWbV)) * 3);
-        margin-bottom: calc((var(--mWbV)) * 2);
+        /* margin-bottom: calc((var(--mWbV)) * 2);                  not needed? */
     }
     .fontXXL {
         font-size: calc((var(--mWbV)) * 5.4); /* base value x3 */
         line-height: calc((var(--mWbV)) * 6);
-        margin-bottom: calc((var(--mWbV)) * 4);
+        /* margin-bottom: calc((var(--mWbV)) * 4);                  not needed? */
     }
 }
 /* ULTRAWIDE */
@@ -681,18 +681,22 @@ svg:hover {
 /* sticks text baseline to bottom end of container */
 .stickyContainer.fontXL { /* no space bweteen classes for correct implmentation */
     margin-bottom: calc((var(--mWbV)) * -0.56);
+    margin-left: calc((var(--mWbV)) * -0.17);
     margin-top: calc((var(--mWbV)) * -0.56);
 }
 .stickyContainer.fontL { /* no space bweteen classes for correct implmentation */
     margin-bottom: calc((var(--mWbV)) * -0.28);
+    margin-left: calc((var(--mWbV)) * -0.08);
     margin-top: calc((var(--mWbV)) * -0.28);
 }
 .stickyContainer.fontM { /* no space bweteen classes for correct implmentation */
     margin-bottom: calc((var(--mWbV)) * -0.14);
+    margin-left: calc((var(--mWbV)) * -0.04);
     margin-top: calc((var(--mWbV)) * -0.14);
 }
 .stickyContainer.fontS { /* no space bweteen classes for correct implmentation */
     margin-bottom: calc((var(--mWbV)) * -0.1);
+    margin-left: calc((var(--mWbV)) * -0.03);
     margin-top: calc((var(--mWbV)) * -0.1);
 }
 
@@ -701,8 +705,8 @@ svg:hover {
                                                                                 can the following values be compiled into one rule for L M and S???
                                                                                 almost similar values... 
                                                                                 DOUBLE CHECK WITH OTHER BROWSERS, SCREENSIZES AND OPERATING SYSTEMS*/
+                                                                                /* code after here makes sticky text sticky ! */
 
-/* PHONE */
 @media only screen and (max-width:767.9px) {
     .stickyContainer.fontXL {
         top: calc((var(--mWbV)) * 2.2);
@@ -717,7 +721,6 @@ svg:hover {
         top: calc((var(--mWbV)) * 2.4);
     }
 }
-/* TABLET */
 @media only screen and (min-width:768px) and (max-width:1159.9px) {
     .stickyContainer.fontXL {
         top: calc((var(--mWbV)) * .44);
@@ -732,7 +735,6 @@ svg:hover {
         top: calc((var(--mWbV)) * .91);
     }
 }
-/* DESKTOP */
 @media only screen and (min-width:1160px) {
     .stickyContainer.fontXL {
         top: calc((var(--mWbV)) * .42);
@@ -747,7 +749,6 @@ svg:hover {
         top: calc((var(--mWbV)) * .91);
     }
 }
-/* ULTRAWIDE */
 @media only screen and (min-width:1440px) and (min-aspect-ratio:21/9) {
     .stickyContainer.fontXL {
         top: calc((var(--mWbV)) * .48);
@@ -906,7 +907,30 @@ label[for="brush-size"] {
 
 
 
+/* Aligns vertical text baseline to the top/left grid column edge */
+.fontXL.vertical {
+    writing-mode: vertical-lr;
+    margin-left: calc((var(--mWbV)) * -0.57) !important;
+    margin-top: calc((var(--mWbV)) * -0.18) !important;
+}
 
+.fontL.vertical {
+    writing-mode: vertical-lr;
+    margin-left: calc((var(--mWbV)) * -0.28) !important;
+    margin-top: calc((var(--mWbV)) * -0.1) !important;
+}
+
+.fontM.vertical {
+    writing-mode: vertical-lr;
+    margin-left: calc((var(--mWbV)) * -0.14) !important;
+    margin-top: calc((var(--mWbV)) * -0.05) !important;
+}
+
+.fontS.vertical {
+    writing-mode: vertical-lr;
+    margin-left: calc((var(--mWbV)) * -0.08) !important;
+    margin-top: calc((var(--mWbV)) * -0.05) !important;
+}
 
 
 
