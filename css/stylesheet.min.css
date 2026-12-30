@@ -510,15 +510,19 @@ svg:hover {
         padding-bottom: calc((var(--mWbV)) * 2.45); /* guessed value, could be .1 smaller or so, fix worth it? perhaps not */
     }
     .crossing_lines {
+        display: none;
         grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .black_sand {
+        display: none;
         grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .latent {
+        display: none;
         grid-template-rows: repeat(1, calc(var(--mWbV)));
     }
     .sandscapes {
+        display: none;
         grid-template-rows: repeat(1, calc(var(--mWbV)));
     }    
 }
@@ -907,8 +911,7 @@ label[for="brush-size"] {
 
 
 
-/*
-
+/* uncomment if <script src="js/sand.js"></script> is activated
 
 body {
   background-color: var(--black);
@@ -938,3 +941,5 @@ body {
 .navBR svg {
   stroke: var(--white) !important;
 }
+
+*/
