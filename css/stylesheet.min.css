@@ -6,8 +6,8 @@
             url(../assets/font/din_2014_400_normal.woff) format('woff'),
             url(../assets/font/din_2014_400_normal.ttf) format('truetype'),
             url('../assets/font/din_2014_400_normal.svg#din-2014') format('svg');
-    font-display: auto;
-    font-stretch: normal;
+    font-display: swap;
+    font-stretch: 100%;
     font-weight: 400;
     font-style: normal;
 }
@@ -19,8 +19,8 @@
             url(../assets/font/din_2014_400_italic.woff) format('woff'),
             url(../assets/font/din_2014_400_italic.ttf) format('truetype'),
             url('../assets/font/din_2014_400_italic.svg#din-2014') format('svg');
-    font-display: auto;
-    font-stretch: normal;
+    font-display: swap;
+    font-stretch: 100%;
     font-weight: 400;
     font-style: italic;
 }
@@ -32,8 +32,8 @@
             url(../assets/font/din_2014_700_normal.woff) format('woff'),
             url(../assets/font/din_2014_700_normal.ttf) format('truetype'),
             url('../assets/font/din_2014_700_normal.svg#din-2014') format('svg');
-    font-display: auto;
-    font-stretch: normal;
+    font-display: swap;
+    font-stretch: 100%;
     font-weight: 700;
     font-style: normal;
 }
@@ -45,8 +45,34 @@
             url(../assets/font/din_2014_700_italic.woff) format('woff'),
             url(../assets/font/din_2014_700_italic.ttf) format('truetype'),
             url('../assets/font/din_2014_700_italic.svg#din-2014') format('svg');
-    font-display: auto;
-    font-stretch: normal;
+    font-display: swap;
+    font-stretch: 100%;
+    font-weight: 700;
+    font-style: italic;
+}
+@font-face {
+    font-family: "OpenMono";
+    src:    url(../assets/font/OpenMono-Medium.eot),
+            url('../assets/font/OpenMono-Medium.eot?#iefix') format('embedded-opentype'),
+            url(../assets/font/OpenMono-Medium.woff2) format('woff2'),
+            url(../assets/font/OpenMono-Medium.woff) format('woff'),
+            url(../assets/font/OpenMono-Medium.ttf) format('truetype'),
+            url('../assets/font/OpenMono-Medium.svg#din-2014') format('svg');
+    font-display: swap;
+    font-stretch: 100%;
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: "OpenMono";
+    src:    url(../assets/font/OpenMono-MediumItalic.eot),
+            url('../assets/font/OpenMono-MediumItalic.eot?#iefix') format('embedded-opentype'),
+            url(../assets/font/OpenMono-MediumItalic.woff2) format('woff2'),
+            url(../assets/font/OpenMono-MediumItalic.woff) format('woff'),
+            url(../assets/font/OpenMono-MediumItalic.ttf) format('truetype'),
+            url('../assets/font/OpenMono-MediumItalic.svg#din-2014') format('svg');
+    font-display: swap;
+    font-stretch: 100%;
     font-weight: 700;
     font-style: italic;
 }
@@ -101,6 +127,9 @@ div, a, svg, p, img {
     text-decoration: none;
     vertical-align: baseline;
     font-family: "din-2014", sans-serif;
+        /*
+    font-family: "Micro 5", sans-serif;
+        */
     font-weight: 400;
     font-style: normal;
     color: var(--black);
@@ -532,7 +561,7 @@ svg:hover {
         margin-top: calc((var(--mWbV)) * 14);
     }
     .crossing_lines {
-        grid-template-rows: repeat(31, calc(var(--mWbV)));
+        grid-template-rows: repeat(32, calc(var(--mWbV)));
     }
     .black_sand {
         grid-template-rows: repeat(98, calc(var(--mWbV)));
@@ -736,9 +765,13 @@ svg:hover {
     }
 }
 @media only screen and (min-width:1160px) {
+    .stickyContainer.fontXL.vertical { /* CALCULATE SPACING FROM TOP, WHILE STICKING FOR EACH FONT SIZE */
+        top: calc((var(--mWbV)) * 2.9);
+    }
     .stickyContainer.fontXL {
         top: calc((var(--mWbV)) * .42);
     }
+    
     .stickyContainer.fontL {
         top: calc((var(--mWbV)) * .71);
     }
@@ -909,25 +942,25 @@ label[for="brush-size"] {
 
 /* Aligns vertical text baseline to the top/left grid column edge */
 .fontXL.vertical {
-    writing-mode: vertical-lr;
-    margin-left: calc((var(--mWbV)) * -0.57) !important;
+    writing-mode:sideways-lr;
+    margin-left: calc((var(--mWbV)) * -0.55) !important;
     margin-top: calc((var(--mWbV)) * -0.18) !important;
 }
 
 .fontL.vertical {
-    writing-mode: vertical-lr;
+    writing-mode:sideways-lr;
     margin-left: calc((var(--mWbV)) * -0.28) !important;
     margin-top: calc((var(--mWbV)) * -0.1) !important;
 }
 
 .fontM.vertical {
-    writing-mode: vertical-lr;
+    writing-mode:sideways-lr;
     margin-left: calc((var(--mWbV)) * -0.14) !important;
     margin-top: calc((var(--mWbV)) * -0.05) !important;
 }
 
 .fontS.vertical {
-    writing-mode: vertical-lr;
+    writing-mode:sideways-lr;
     margin-left: calc((var(--mWbV)) * -0.08) !important;
     margin-top: calc((var(--mWbV)) * -0.05) !important;
 }
@@ -967,3 +1000,10 @@ body {
 }
 
 */
+
+
+* {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}

@@ -27,7 +27,7 @@ let brushColorHex = "#353535"; // rot
 let brushColorRGB = hexToRgb(brushColorHex);
 // Global, damit controls.js den Pinsel ändern kann
 let minBrushSize = 1;
-let maxBrushSize = 10;
+let maxBrushSize = 25;
 
 function hexToRgb(hex) {
   let r = 0, g = 0, b = 0;
@@ -184,6 +184,40 @@ window.addEventListener("pointerleave", () => {
 function addSand(posX, posY) {
   const x = Math.floor(posX / resolution);
   const y = Math.floor(posY / resolution);
+
+  // Picks a random integer between minBrushSize and maxBrushSize
+  const randomSize = Math.floor(Math.random() * (maxBrushSize - minBrushSize + 1)) + minBrushSize;
+  const radius = Math.floor(randomSize / 2);
+
+  for (let i = y - radius; i <= y + radius; i++) {
+    for (let j = x - radius; j <= x + radius; j++) {
+      // Calculate squared distance from the brush center
+      const dx = j - x;
+      const dy = i - y;
+      if (dx * dx + dy * dy > radius * radius) {
+        continue;
+      }
+
+      if (Math.random() > 0.75) {
+        continue;
+      }
+
+      if (
+        withinCols(j) &&
+        withinRows(i) &&
+        grid[i][j].isEmpty()
+      ) {
+        const grainColor = varyColor(brushColorRGB);
+        grid[i][j].setColor(grainColor);
+        grid[i][j].velocity = 0;
+      }
+    }
+  }
+}
+/* old function, brush is square *//*
+function addSand(posX, posY) {
+  const x = Math.floor(posX / resolution);
+  const y = Math.floor(posY / resolution);
   
   // Picks a random integer between minBrushSize and maxBrushSize
   const randomSize = Math.floor(Math.random() * (maxBrushSize - minBrushSize + 1)) + minBrushSize;
@@ -207,7 +241,7 @@ function addSand(posX, posY) {
     }
   }
 }
-
+*/
 
 function withinCols(x) {
   return x >= 0 && x < cols;
