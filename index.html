@@ -43,10 +43,10 @@
         <div class="SQ"></div>
 
         <div class="navTR fontM">
-            
+
         </div>
         <a class="navBL fontM" href="info/">
-            
+
         </a>
         <div class="lightbox">
             <svg class="lightboxClose" viewBox="-1 -1 18 17.5">
@@ -111,102 +111,102 @@
             <div class="gridContainer sandscapes">
             </div>
         </div>
-                <canvas id="canvas" style="position: fixed; z-index: -1;"></canvas>
+        <canvas id="canvas" style="position: fixed; z-index: -1;"></canvas>
 
         <script src="js/preloadImages.min.js"></script>
         <script src="js/preventDrag.min.js"></script>
         <script src="js/pageFader.min.js"></script>
         <script src="js/lightbox.min.js"></script>
         <script src="js/contact.min.js"></script>
+
         <!--
         <script src="js/sand.js"></script>
         -->
-<!--
+
+        <!--
         <script src="js/canvas_main.js"></script>
         <script src="js/canvas_controls.js"></script>
--->
+        -->
 
 
         <script>
-(function() {
-    let sqOverlayStyle = null;
+            (function() {
+                let sqOverlayStyle = null;
 
-    // Create checkbox
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.id = 'sqOverlayCheckbox';
-    checkbox.style.position = 'fixed';
-    checkbox.style.top = '10px';
-    checkbox.style.left = '10px';
-    checkbox.style.zIndex = '1000001';
+                // Create checkbox
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.id = 'sqOverlayCheckbox';
+                checkbox.style.position = 'fixed';
+                checkbox.style.top = '10px';
+                checkbox.style.left = '10px';
+                checkbox.style.zIndex = '1000001';
 
-    // Label (optional)
-    const label = document.createElement('label');
-    label.htmlFor = 'sqOverlayCheckbox';
-    label.style.position = 'fixed';
-    label.style.top = '10px';
-    label.style.left = '35px';
-    label.style.zIndex = '1000001';
-    label.style.fontFamily = 'monospace';
-    label.style.fontSize = '12px';
+                // Label (optional)
+                const label = document.createElement('label');
+                label.htmlFor = 'sqOverlayCheckbox';
+                label.style.position = 'fixed';
+                label.style.top = '10px';
+                label.style.left = '35px';
+                label.style.zIndex = '1000001';
+                label.style.fontFamily = 'monospace';
+                label.style.fontSize = '12px';
 
-    document.body.appendChild(checkbox);
-    document.body.appendChild(label);
+                document.body.appendChild(checkbox);
+                document.body.appendChild(label);
 
-    // Toggle overlay
-    function toggleSQOverlay() {
-        if (checkbox.checked) {
-            sqOverlayStyle = document.createElement('style');
-            sqOverlayStyle.id = 'sq-overlay';
-            sqOverlayStyle.textContent = `
-                .SQ {
-                    background-color: rgba(0, 255, 0, .25);
-                    z-index: 99;
-                    position: fixed;
-                    user-select: none;
-                    pointer-events: none;
-                    width: calc(100vw - calc((var(--maxWidth) / var(--baseValue)) * 2));
-                    height: calc(100vh - calc((var(--maxWidth) / var(--baseValue)) * 2));
-                    margin: calc((var(--maxWidth) / var(--baseValue)) * 3) calc((var(--maxWidth) / var(--baseValue)) * 1) calc((var(--maxWidth) / var(--baseValue)) * 1) calc((var(--maxWidth) / var(--baseValue)) * 1);
+                // Toggle overlay
+                function toggleSQOverlay() {
+                    if (checkbox.checked) {
+                        sqOverlayStyle = document.createElement('style');
+                        sqOverlayStyle.id = 'sq-overlay';
+                        sqOverlayStyle.textContent = `
+                            .SQ {
+                                background-color: rgba(0, 255, 0, .25);
+                                z-index: 99;
+                                position: fixed;
+                                user-select: none;
+                                pointer-events: none;
+                                width: calc(100vw - calc((var(--maxWidth) / var(--baseValue)) * 2));
+                                height: calc(100vh - calc((var(--maxWidth) / var(--baseValue)) * 2));
+                                margin: calc((var(--maxWidth) / var(--baseValue)) * 3) calc((var(--maxWidth) / var(--baseValue)) * 1) calc((var(--maxWidth) / var(--baseValue)) * 1) calc((var(--maxWidth) / var(--baseValue)) * 1);
+                            }
+                            div, a, svg, p, img, * {
+                                background-color: rgba(255, 0, 0, .15);
+                            }
+                        `;
+                        document.head.appendChild(sqOverlayStyle);
+                    } else {
+                        const existing = document.getElementById('sq-overlay');
+                        if (existing) existing.remove();
+                        sqOverlayStyle = null;
+                    }
                 }
-                div, a, svg, p, img, * {
-                    background-color: rgba(255, 0, 0, .15);
-                }
-            `;
-            document.head.appendChild(sqOverlayStyle);
-        } else {
-            const existing = document.getElementById('sq-overlay');
-            if (existing) existing.remove();
-            sqOverlayStyle = null;
-        }
-    }
 
-    checkbox.addEventListener('change', toggleSQOverlay);
-})();
-</script>
+                checkbox.addEventListener('change', toggleSQOverlay);
+            })();
+        </script>
 
 
 
-
-<!--
+        <!--
         <script>
             document.addEventListener('DOMContentLoaded', () => {
-            const container = document.querySelector('.container');
-            const items = Array.from(container.querySelectorAll('.gridContainer'));
+                const container = document.querySelector('.container');
+                const items = Array.from(container.querySelectorAll('.gridContainer'));
 
-            // Shuffle using Fisher–Yates algorithm
-            for (let i = items.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [items[i], items[j]] = [items[j], items[i]];
-            }
+                // Shuffle using Fisher–Yates algorithm
+                for (let i = items.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [items[i], items[j]] = [items[j], items[i]];
+                }
 
-            // Clear container and re-append in new order
-            container.innerHTML = '';
-            items.forEach(item => container.appendChild(item));
-        });
+                // Clear container and re-append in new order
+                container.innerHTML = '';
+                items.forEach(item => container.appendChild(item));
+            });
         </script>
-                        -->
-
+        -->
 
 
 
@@ -234,6 +234,9 @@
                 itemsToShuffle.forEach(item => container.appendChild(item));
             });
         </script>
+
+
+
         <!--
         <script src="js/editor.js"></script>
         -->
