@@ -160,14 +160,14 @@
             sqOverlayStyle.id = 'sq-overlay';
             sqOverlayStyle.textContent = `
                 .SQ {
-                    background-color: rgba(0, 255, 0, .15);
+                    background-color: rgba(0, 255, 0, .25);
                     z-index: 99;
                     position: fixed;
                     user-select: none;
                     pointer-events: none;
                     width: calc(100vw - calc((var(--maxWidth) / var(--baseValue)) * 2));
                     height: calc(100vh - calc((var(--maxWidth) / var(--baseValue)) * 2));
-                    margin: calc((var(--maxWidth) / var(--baseValue)) * 1);
+                    margin: calc((var(--maxWidth) / var(--baseValue)) * 3) calc((var(--maxWidth) / var(--baseValue)) * 1) calc((var(--maxWidth) / var(--baseValue)) * 1) calc((var(--maxWidth) / var(--baseValue)) * 1);
                 }
                 div, a, svg, p, img, * {
                     background-color: rgba(255, 0, 0, .15);
@@ -211,6 +211,7 @@
 
 
         <!-- new randomizer, excluding crossing_lines, placing it at top, always, three others are shuffeled -->
+         <!--
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 const container = document.querySelector('.container');
@@ -234,6 +235,7 @@
                 itemsToShuffle.forEach(item => container.appendChild(item));
             });
         </script>
+        -->
         <script src="js/editor.js"></script>
     </body>
 </html>

@@ -82,12 +82,16 @@
     --transparent: rgba(0, 0, 0, 0);
     --mWbV: var(--maxWidth) / var(--baseValue);
 }
+/*
 ::-webkit-scrollbar {
     display: none;
 }
+*/
 * {
+    /*
     -ms-overflow-style: none;
     scrollbar-width: none;
+    */
     box-sizing: border-box;
     gap: 0 !important;
     row-gap: 0 !important;
@@ -558,10 +562,10 @@ svg:hover {
 /* ALL BUT PHONE */
 @media only screen and (min-width:768px) {
     .gridContainer:not(:nth-of-type(1)) {
-        margin-top: calc((var(--mWbV)) * 14);
+        margin-top: calc((var(--mWbV)) * 12);
     }
     .crossing_lines {
-        grid-template-rows: repeat(32, calc(var(--mWbV)));
+        grid-template-rows: repeat(18, calc(var(--mWbV)));
     }
     .black_sand {
         grid-template-rows: repeat(98, calc(var(--mWbV)));
@@ -590,7 +594,7 @@ svg:hover {
 /* DESKTOP */
 @media only screen and (min-width:1160px) {
     .gridContainer:nth-of-type(1) {
-            padding-top: calc((var(--mWbV)) * 1);
+            padding-top: calc((var(--mWbV)) * 3);
         }
     .gridContainer:nth-of-type(5) {
         padding-bottom: calc((var(--mWbV)) * 2.7);
