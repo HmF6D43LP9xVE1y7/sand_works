@@ -568,13 +568,13 @@ svg:hover {
         grid-template-rows: repeat(18, calc(var(--mWbV)));
     }
     .black_sand {
-        grid-template-rows: repeat(98, calc(var(--mWbV)));
+        grid-template-rows: repeat(94, calc(var(--mWbV)));
     }
     .latent {
-        grid-template-rows: repeat(88, calc(var(--mWbV)));
+        grid-template-rows: repeat(87, calc(var(--mWbV)));
     }
     .sandscapes {
-        grid-template-rows: repeat(88, calc(var(--mWbV)));
+        grid-template-rows: repeat(87, calc(var(--mWbV)));
     }    
 }
 /* TABLET */
@@ -596,8 +596,8 @@ svg:hover {
     .gridContainer:nth-of-type(1) {
             padding-top: calc((var(--mWbV)) * 3);
         }
-    .gridContainer:nth-of-type(5) {
-        padding-bottom: calc((var(--mWbV)) * 2.7);
+    .gridContainer:nth-of-type(4) {
+        padding-bottom: calc((var(--mWbV)) * 1);
     }
 }
 @media only screen and (min-width:1160px) and (min-aspect-ratio:21/9) {
